@@ -138,7 +138,7 @@ def _ensure_list_of_callables(obj):
     return validators
 
 
-class Parser(object):
+class Parser():
     """Base parser class that provides high-level implementation for parsing
     a request.
 
@@ -569,11 +569,11 @@ class Parser(object):
         """
         return missing
 
-    def handle_error(
-        self, error, req, schema, error_status_code=None, error_headers=None
-    ):
+    def handle_error(self, error, req, schema, error_status_code=None,
+        error_headers=None):
         """Called if an error occurs while parsing args. By default, just logs and
         raises ``error``.
         """
-        logger.error(error)
+        """TODO: Implement this function"""
+        pass
         raise error

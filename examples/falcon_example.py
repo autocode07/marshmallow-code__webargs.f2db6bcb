@@ -29,9 +29,8 @@ from webargs.falconparser import use_args, use_kwargs, parser
 
 class JSONTranslator(object):
     def process_response(self, req, resp, resource):
-        if "result" not in req.context:
-            return
-        resp.body = json.dumps(req.context["result"])
+        """TODO: Implement this function"""
+        pass
 
 
 def add_args(argmap, **kwargs):
