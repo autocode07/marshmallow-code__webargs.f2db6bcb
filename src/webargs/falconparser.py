@@ -149,10 +149,8 @@ class FalconParser(core.Parser):
 
     def handle_error(self, error, req, schema, error_status_code, error_headers):
         """Handles errors during parsing."""
-        status = status_map.get(error_status_code or self.DEFAULT_VALIDATION_STATUS)
-        if status is None:
-            raise LookupError("Status code {0} not supported".format(error_status_code))
-        raise HTTPError(status, errors=error.messages, headers=error_headers)
+        """TODO: Implement this function"""
+        pass
 
     def handle_invalid_json_error(self, error, req, *args, **kwargs):
         status = status_map[400]

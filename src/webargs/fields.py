@@ -56,9 +56,8 @@ class DelimitedList(ma.fields.List):
     delimiter = ","
 
     def __init__(self, cls_or_instance, delimiter=None, as_string=False, **kwargs):
-        self.delimiter = delimiter or self.delimiter
-        self.as_string = as_string
-        super(DelimitedList, self).__init__(cls_or_instance, **kwargs)
+        """TODO: Implement this function"""
+        pass
 
     def _serialize(self, value, attr, obj):
         ret = super(DelimitedList, self)._serialize(value, attr, obj)

@@ -32,7 +32,8 @@ class BottleParser(core.Parser):
 
     def parse_form(self, req, name, field):
         """Pull a form value from the request."""
-        return core.get_value(req.forms, name, field)
+        """TODO: Implement this function"""
+        pass
 
     def parse_json(self, req, name, field):
         """Pull a json value from the request."""

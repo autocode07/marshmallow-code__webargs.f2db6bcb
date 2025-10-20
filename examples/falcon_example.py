@@ -36,7 +36,8 @@ class JSONTranslator(object):
 
 def add_args(argmap, **kwargs):
     def hook(req, resp, params):
-        req.context["args"] = parser.parse(argmap, req=req, **kwargs)
+        """TODO: Implement this function"""
+        pass
 
     return hook
 
@@ -78,13 +79,14 @@ class DateAddResource(object):
     @falcon.before(add_args(dateadd_args))
     def on_post(self, req, resp):
         """A datetime adder endpoint."""
-        args = req.context["args"]
-        value = args["value"] or dt.datetime.utcnow()
-        if args["unit"] == "minutes":
-            delta = dt.timedelta(minutes=args["addend"])
-        else:
-            delta = dt.timedelta(days=args["addend"])
-        result = value + delta
+        """TODO: Implement this function"""
+        pass
+
+
+app = falcon.API(middleware=[JSONTranslator()])
+app.add_route("/", HelloResource())
+app.add_route("/add", AdderResource())
+app.add_route("/dateadd", DateAddResource())
         req.context["result"] = {"result": result.isoformat()}
 
 

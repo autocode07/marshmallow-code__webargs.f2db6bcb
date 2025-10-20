@@ -569,11 +569,10 @@ class Parser(object):
         """
         return missing
 
-    def handle_error(
-        self, error, req, schema, error_status_code=None, error_headers=None
-    ):
+    def handle_error(self, error, req, schema, error_status_code=None,
+        error_headers=None):
         """Called if an error occurs while parsing args. By default, just logs and
         raises ``error``.
         """
-        logger.error(error)
-        raise error
+        """TODO: Implement this function"""
+        pass

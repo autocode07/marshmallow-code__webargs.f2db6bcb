@@ -128,60 +128,9 @@ class AsyncParser(core.Parser):
         if isinstance(argmap, Mapping):
             argmap = core.dict2schema(argmap, self.schema_class)()
 
-        def decorator(func: typing.Callable) -> typing.Callable:
-            req_ = request_obj
-
-            if inspect.iscoroutinefunction(func):
-
-                @functools.wraps(func)
-                async def wrapper(*args, **kwargs):
-                    req_obj = req_
-
-                    if not req_obj:
-                        req_obj = self.get_request_from_view_args(func, args, kwargs)
-                    # NOTE: At this point, argmap may be a Schema, callable, or dict
-                    parsed_args = await self.parse(
-                        argmap,
-                        req=req_obj,
-                        locations=locations,
-                        validate=validate,
-                        error_status_code=error_status_code,
-                        error_headers=error_headers,
-                    )
-                    if as_kwargs:
-                        kwargs.update(parsed_args or {})
-                        return await func(*args, **kwargs)
-                    else:
-                        # Add parsed_args after other positional arguments
-                        new_args = args + (parsed_args,)
-                        return await func(*new_args, **kwargs)
-
-            else:
-
-                @functools.wraps(func)  # type: ignore
-                def wrapper(*args, **kwargs):
-                    req_obj = req_
-
-                    if not req_obj:
-                        req_obj = self.get_request_from_view_args(func, args, kwargs)
-                    # NOTE: At this point, argmap may be a Schema, callable, or dict
-                    parsed_args = yield from self.parse(  # type: ignore
-                        argmap,
-                        req=req_obj,
-                        locations=locations,
-                        validate=validate,
-                        error_status_code=error_status_code,
-                        error_headers=error_headers,
-                    )
-                    if as_kwargs:
-                        kwargs.update(parsed_args)
-                        return func(*args, **kwargs)  # noqa: B901
-                    else:
-                        # Add parsed_args after other positional arguments
-                        new_args = args + (parsed_args,)
-                        return func(*new_args, **kwargs)
-
-            return wrapper
+        def decorator(func: typing.Callable) ->typing.Callable:
+            """TODO: Implement this function"""
+            pass
 
         return decorator
 

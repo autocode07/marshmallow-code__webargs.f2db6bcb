@@ -79,7 +79,7 @@ def get_value(d, name, field):
         return ret
 
 
-class TornadoParser(core.Parser):
+class TornadoParser():
     """Tornado request argument parser."""
 
     def parse_json(self, req, name, field):
