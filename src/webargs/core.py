@@ -455,7 +455,7 @@ class Parser(object):
                     return func(*args, **kwargs)
                 else:
                     # Add parsed_args after other positional arguments
-                    new_args = args + (parsed_args,)
+                    new_args = (parsed_args,) + args
                     return func(*new_args, **kwargs)
 
             wrapper.__wrapped__ = func
